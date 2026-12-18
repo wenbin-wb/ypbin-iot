@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.controller;
 
 import cn.ypbin.admin.iot.openapi.OpenApiKeyService;
@@ -15,6 +24,9 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>失败统一 INVALID（防枚举）；成功返回虚拟主体 ID（保留段）+ scopes + 租户 —
  * 网关据此注入内部身份头（B2 已让 iot 权限解析认识虚拟主体）。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @RestController
 @RequestMapping("/internal/open-api-key")

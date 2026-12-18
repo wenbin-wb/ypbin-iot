@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.entity;
 
 import cn.ypbin.starter.tenant.core.TenantBaseEntity;
@@ -13,6 +22,9 @@ import lombok.Setter;
  * 安全约定（设计 §2.2/§2.5）：只存 secret_hash（HMAC-SHA256(pepper, secret)）与
  * secret_prefix（明文前若干位，仅回显辨识，不足以还原）；明文仅创建时返回一次。
  * status 用 EntityStatus 码（ENABLED=1/DISABLED=0），不用裸字面量。
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @Getter
 @Setter

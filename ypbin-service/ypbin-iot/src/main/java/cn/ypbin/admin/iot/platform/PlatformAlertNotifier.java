@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.platform;
 
 import cn.ypbin.admin.system.api.feign.ISystemClient;
@@ -19,6 +28,9 @@ import org.springframework.stereotype.Component;
  *
  * <p>开关：notifyEnabled=false（默认）一律不投递；收件人为空同样不投递但记 WARN
  * （让「开关开了但没人收到」可审计）。单条投递失败隔离（不拖累其它收件人），完整堆栈留痕。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @Component
 public class PlatformAlertNotifier {

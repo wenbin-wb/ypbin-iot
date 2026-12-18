@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.openapi;
 
 import java.time.LocalDate;
@@ -6,6 +15,9 @@ import java.time.LocalDate;
  * 开放 API 具名常量（第 1 批；对照设计 §2.4/§3.3）。
  *
  * 避免魔法值：虚拟主体保留段、Key 前缀、默认限流/配额均在此集中。
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 public final class OpenApiKeyConstants {
 

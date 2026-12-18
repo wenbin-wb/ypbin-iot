@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.controller;
 
 import cn.ypbin.admin.iot.openapi.OpenApiKeyDtos;
@@ -18,6 +27,9 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>⚠️ 路径刻意用 <b>/open-api-keys</b>（不是 /open-api/**）—— 网关的开放 API 过滤器只匹配
  * {@code /iot/open-api/v1/**}，管理面走既有 iot 路由与会话鉴权，绝不错配。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @RestController
 @RequestMapping("/open-api-keys")

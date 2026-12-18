@@ -57,6 +57,9 @@ import org.springframework.web.bind.annotation.RestController;
  * <p>O-7 是门面唯一的写映射（C1–C4 落地后开放；默认不授予，需显式勾选
  * {@code iot:debug:send}）：来源记 {@code api}、下发人不记名（虚拟主体非真实用户）。
  * 其余设备标签/映射/分组/维护窗的写端点首期不开放（门禁断言：写映射仅此一处）。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @RestController
 @RequestMapping("/open-api/v1/devices")

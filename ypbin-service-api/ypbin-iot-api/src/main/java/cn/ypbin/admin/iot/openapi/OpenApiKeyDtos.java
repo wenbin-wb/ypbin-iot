@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.openapi;
 
 import java.time.LocalDateTime;
@@ -5,7 +14,12 @@ import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
-/** 开放 API Key 的请求/响应 DTO（聚合一处，避免文件碎片）。 */
+/**
+ * 开放 API Key 的请求/响应 DTO（聚合一处，避免文件碎片）。
+ *
+ * @author wenbin
+ * @since 2026-10-01
+ */
 public final class OpenApiKeyDtos {
 
     private OpenApiKeyDtos() {

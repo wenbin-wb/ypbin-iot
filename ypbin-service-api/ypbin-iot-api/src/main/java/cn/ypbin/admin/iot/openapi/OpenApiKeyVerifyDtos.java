@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.openapi;
 
 import java.util.List;
@@ -5,7 +14,12 @@ import java.util.Map;
 import lombok.Getter;
 import lombok.Setter;
 
-/** 网关鉴权用的**内部校验** DTO（/internal/**，X-Internal-Token 保护）。 */
+/**
+ * 网关鉴权用的**内部校验** DTO（/internal/**，X-Internal-Token 保护）。
+ *
+ * @author wenbin
+ * @since 2026-10-01
+ */
 public final class OpenApiKeyVerifyDtos {
 
     private OpenApiKeyVerifyDtos() {

@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.model.req;
 
 import jakarta.validation.constraints.Max;
@@ -10,6 +19,9 @@ import lombok.Setter;
  *
  * 平台健康告警是**枚举固定规则**（无设备/点位语义），读侧只需分页 + 状态/级别两个轻筛选；
  * 与设备告警查询（AlertInstanceQuery）同风格。
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @Getter
 @Setter

@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.openapi;
 
 import cn.ypbin.admin.iot.entity.IotOpenApiKey;
@@ -37,6 +46,9 @@ import org.springframework.stereotype.Service;
  *
  * <p>pepper 由环境变量 YPBIN_OPENAPI_SECRET_PEPPER 经 relaxed binding 注入
  * （ypbin.openapi.secret-pepper），真值不入库不入配置文件；iot 与网关两侧必须同值。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @Service
 public class OpenApiKeyService {

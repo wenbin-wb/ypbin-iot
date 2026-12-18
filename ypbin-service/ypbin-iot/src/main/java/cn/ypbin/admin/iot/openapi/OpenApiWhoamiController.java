@@ -24,6 +24,9 @@ import org.springframework.web.bind.annotation.RestController;
  * （fail-closed），且管理面用户走管理端点，不走这里。</p>
  *
  * <p>只回当前 Key 自身信息（不含明文 secret）；配额/状态读库实时值，吊销立即体现。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @RestController
 @RequestMapping("/open-api/v1/whoami")

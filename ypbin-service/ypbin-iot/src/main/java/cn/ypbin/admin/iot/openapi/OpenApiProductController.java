@@ -38,6 +38,9 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>权限注意：{@code /tsl} 用独立码 {@code iot:product:tsl-export}（不是 list），
  * 前置核验 PREFLIGHT §1.2 修法 (i) 已定。刻意不映射：物模型/产品/映射/标签的全部写端点。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @RestController
 @RequestMapping("/open-api/v1/products")

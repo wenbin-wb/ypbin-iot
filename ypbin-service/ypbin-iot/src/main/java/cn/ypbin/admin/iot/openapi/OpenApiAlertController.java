@@ -31,6 +31,9 @@ import org.springframework.web.bind.annotation.RestController;
  *
  * <p>刻意不映射：{@code /active-counts}（设计未盘点端点一律不开放）、ack/silence/
  * 规则 CRUD（写 + 通知副作用，首期不开放）。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @RestController
 @RequestMapping("/open-api/v1/alerts")

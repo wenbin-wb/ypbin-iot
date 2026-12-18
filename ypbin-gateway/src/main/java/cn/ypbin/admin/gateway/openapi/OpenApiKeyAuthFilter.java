@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.gateway.openapi;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -32,6 +41,9 @@ import reactor.core.publisher.Mono;
  * 调 iot 内部校验端点（单次调用携带全部映射数据）→ 成功则转签既有内部身份头
  * （X-User-Id 虚拟主体 / X-Tenant-Id / X-Roles=scopes / X-Gateway-Signed）→ 继续转发；
  * 失败统一 401（信息与签名错误不可区分，防枚举）。</p>
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @Component
 public class OpenApiKeyAuthFilter implements GlobalFilter, Ordered {

@@ -1,3 +1,12 @@
+/*
+ * Copyright (c) 2026-present ypbin-admin authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ */
 package cn.ypbin.admin.iot.model.resp;
 
 import java.time.LocalDateTime;
@@ -8,6 +17,9 @@ import lombok.Setter;
  * 平台告警条目（二批前端列表的读模型）。
  *
  * 只含读侧字段；metricSnapshot 是判定时的指标快照（JSON 文本），由前端原样展示。
+ *
+ * @author wenbin
+ * @since 2026-10-01
  */
 @Getter
 @Setter
