@@ -55,11 +55,11 @@ public interface IotAlertRulePointMapper extends BaseMapper<IotAlertRulePoint> {
      */
     @Insert("<script>"
         + "INSERT INTO iot_alert_rule_point"
-        + " (id, tenant_id, rule_id, property_id, operator, threshold, value_type, deadband,"
+        + " (id, rule_id, property_id, operator, threshold, value_type, deadband,"
         + "  create_user, create_time, update_user, update_time, status, is_deleted)"
         + " VALUES "
         + "<foreach collection='points' item='p' separator=','>"
-        + " (#{p.id}, #{p.tenantId}, #{p.ruleId}, #{p.propertyId}, #{p.operator}, #{p.threshold},"
+        + " (#{p.id}, #{p.ruleId}, #{p.propertyId}, #{p.operator}, #{p.threshold},"
         + "  #{p.valueType}, #{p.deadband}, #{p.createUser}, #{p.createTime,jdbcType=TIMESTAMP},"
         + "  #{p.updateUser}, #{p.updateTime,jdbcType=TIMESTAMP}, #{p.status}, #{p.isDeleted})"
         + "</foreach>"

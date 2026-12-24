@@ -35,9 +35,9 @@ public interface IotDeviceTagMapper extends BaseMapper<IotDeviceTag> {
      * @return 受影响行数
      */
     @Insert("<script>INSERT INTO iot_device_tag "
-        + "(id, tenant_id, device_id, tag_key, tag_value, create_time, update_time, status, is_deleted) VALUES "
+        + "(id, device_id, tag_key, tag_value, create_time, update_time, status, is_deleted) VALUES "
         + "<foreach collection='list' item='item' separator=','>"
-        + "(#{item.id}, #{item.tenantId}, #{item.deviceId}, #{item.tagKey}, #{item.tagValue}, NOW(), NOW(), 1, 0)"
+        + "(#{item.id}, #{item.deviceId}, #{item.tagKey}, #{item.tagValue}, NOW(), NOW(), 1, 0)"
         + "</foreach></script>")
     int insertBatch(@Param("list") List<IotDeviceTag> list);
 }

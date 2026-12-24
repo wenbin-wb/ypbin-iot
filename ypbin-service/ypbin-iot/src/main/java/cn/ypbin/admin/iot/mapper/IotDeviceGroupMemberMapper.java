@@ -27,17 +27,16 @@ public interface IotDeviceGroupMemberMapper extends BaseMapper<IotDeviceGroupMem
      * 批量插入分组成员（CSV 批量导入的「建完顺手归组」用）。
      *
      * <p>一次导入可能有几百台设备 × 每组都归 ⇒ 逐条 insert 同样是 N+1；
-     * 分批一条语句把往返降到批数量级。与 {@code IotDeviceMapper.insertBatch} 同一约定：
-     * 显式写 {@code tenant_id} / {@code create_time} / {@code update_time} /
-     * {@code status} / {@code is_deleted}（原生 SQL 不经注入器补列）。</p>
+     * 分批一条语句把往返降到批数量级。显式写审计列（{@code create_time}/{@code update_time}/
+     * {@code status}/{@code is_deleted}），{@code tenant_id} 由当前租户上下文经租户拦截器注入。</p>
      *
      * @param list 待插入成员（调用方保证非空，且每行 {@code id}/{@code tenantId} 已赋值）
      * @return 受影响行数
      */
     @Insert("<script>INSERT INTO iot_device_group_member "
-        + "(id, tenant_id, group_id, device_id, create_time, update_time, status, is_deleted) VALUES "
+        + "(id, group_id, device_id, create_time, update_time, status, is_deleted) VALUES "
         + "<foreach collection='list' item='item' separator=','>"
-        + "(#{item.id}, #{item.tenantId}, #{item.groupId}, #{item.deviceId}, NOW(), NOW(), 1, 0)"
+        + "(#{item.id}, #{item.groupId}, #{item.deviceId}, NOW(), NOW(), 1, 0)"
         + "</foreach></script>")
     int insertBatch(@Param("list") List<IotDeviceGroupMember> list);
 }

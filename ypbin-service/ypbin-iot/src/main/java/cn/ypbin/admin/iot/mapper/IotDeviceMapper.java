@@ -30,9 +30,8 @@ public interface IotDeviceMapper extends BaseMapper<IotDevice> {
      * ——既是 N+1，也是本能力的性能上限所在。分批 {@code INSERT ... VALUES (...),(...)}
      * 把往返次数降到「批数」量级。</p>
      *
-     * <p><b>为什么显式写 {@code tenant_id}</b>：调用方（服务层，在当前租户上下文里）逐行给出
-     * {@code tenantId}；租户拦截器见到列已存在会跳过注入。与 {@code IotEventLogMapper.insertBatch}
-     * 同构（那边由真库 IT 实证了插件不会重复注入 tenant_id）。</p>
+     * <p><b>租户列由拦截器注入</b>：调用方按当前租户上下文批量写入，SQL 不显式写 {@code tenant_id}；
+     * 这样多行批量插入可被 {@code StrictTenantLineInnerInterceptor} 校验并统一补齐租户列。</p>
      *
      * <p><b>为什么显式写 {@code create_time}/{@code update_time}/{@code status}/{@code is_deleted}</b>：
      * 审计字段自动填充与逻辑删除条件由 BaseMapper 的注入器生成，<b>原生 SQL 不会被自动追加</b>；
@@ -44,10 +43,10 @@ public interface IotDeviceMapper extends BaseMapper<IotDevice> {
      * @return 受影响行数
      */
     @Insert("<script>INSERT INTO iot_device "
-        + "(id, tenant_id, device_code, device_name, protocol, endpoint, product_id, product_version, "
+        + "(id, device_code, device_name, protocol, endpoint, product_id, product_version, "
         + "remark, create_time, update_time, status, is_deleted) VALUES "
         + "<foreach collection='list' item='item' separator=','>"
-        + "(#{item.id}, #{item.tenantId}, #{item.deviceCode}, #{item.deviceName}, #{item.protocol}, "
+        + "(#{item.id}, #{item.deviceCode}, #{item.deviceName}, #{item.protocol}, "
         + "#{item.endpoint}, #{item.productId}, #{item.productVersion}, #{item.remark}, "
         + "NOW(), NOW(), #{item.status}, 0)"
         + "</foreach></script>")

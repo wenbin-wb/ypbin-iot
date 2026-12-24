@@ -56,8 +56,11 @@ class EventLogMapperContractTest {
             .contains("ON DUPLICATE KEY UPDATE");
         assertThat(sql).as("必须是 INSERT INTO iot_event_log 的批量语句")
             .contains("INSERT INTO iot_event_log").contains("<foreach");
-        assertThat(sql).as("批量插入必须逐行带 tenant_id（多设备一条语句）与幂等键")
-            .contains("#{item.tenantId}").contains("#{item.idempotentKey}");
+        assertThat(sql).as("批量插入的 tenant_id 必须由租户拦截器按当前上下文注入，不能在 SQL 中显式写多行租户值"
+                + "（starter 4.4.1+ 严格语义无法校验多行显式值，会 fail-closed）")
+            .doesNotContain("tenant_id")
+            .doesNotContain("#{item.tenantId}");
+        assertThat(sql).as("必须携带幂等键").contains("#{item.idempotentKey}");
         assertThat(sql).as("显式 is_deleted = 0：原生 SQL 不会被追加逻辑删除条件")
             .contains("is_deleted");
     }

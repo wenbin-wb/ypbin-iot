@@ -67,14 +67,14 @@ public interface IotMqttIngestReceiptMapper extends BaseMapper<IotMqttIngestRece
     /**
      * 写入回执（幂等：命中唯一键的行不改动、不抛异常）。
      *
-     * @param receipt 回执行（{@code id}/{@code tenantId} 由调用方预生成）
+     * @param receipt 回执行（{@code id} 由调用方预生成；{@code tenant_id} 由租户拦截器按上下文注入）
      * @return 受影响行数；**不得**当作「新插入条数」——见类注释
      */
     @Insert("INSERT INTO iot_mqtt_ingest_receipt "
-        + "(id, tenant_id, device_id, request_id, item_count, receipt_status, received_count, "
+        + "(id, device_id, request_id, item_count, receipt_status, received_count, "
         + "persisted_rows, persisted_at, discard_reason, discard_detail, "
         + "create_time, update_time, status, is_deleted) "
-        + "VALUES (#{id}, #{tenantId}, #{deviceId}, #{requestId}, #{itemCount}, #{receiptStatus}, "
+        + "VALUES (#{id}, #{deviceId}, #{requestId}, #{itemCount}, #{receiptStatus}, "
         + "#{receivedCount}, #{persistedRows}, #{persistedAt}, #{discardReason}, #{discardDetail}, "
         + "NOW(), NOW(), 1, 0) "
         + "ON DUPLICATE KEY UPDATE id = id")
