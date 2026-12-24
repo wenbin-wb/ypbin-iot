@@ -13,6 +13,15 @@
 
 ## [未发布]
 
+### 变更（2026-12-24）· starter 4.6.0 特性对接与清理
+
+- 实时 SSE（`/iot/realtime/stream`）接收 `Last-Event-ID` 并交给 starter `connectAll(..., lastEventId)`，
+  前端实时客户端重连时回传最近事件 ID，接入 4.6.0 的断线补推。
+- 移除 4.4.0 临时租户 INSERT 兼容层及其 IT 处理器；IoT 批量 INSERT 去掉显式 `tenant_id`，
+  由 `StrictTenantLineInnerInterceptor` 按当前租户上下文注入，IT 改用生产同款拦截器。
+- 清理过时的 `compatibility-verifier` 配置与旧版 Spring Boot 文档口径；补齐慢 SQL、SSE 事件缓冲、
+  网关访问日志、Web request-id/安全头、AI 伞开关等运营配置；新增 `docs/starter-4.6.0-regression.md`。
+
 ### 修复与治理（2026-11-21 ~ 11-22）· 全仓巡检整改
 
 **缺陷**

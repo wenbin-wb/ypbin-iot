@@ -142,6 +142,11 @@ ypbin:
   sse:
     enabled: true
     register-endpoint: false
+    # 4.6.0 断线补推事件缓冲（默认开启，每 audience 最近 100 条，空闲 30 分钟淘汰）；
+    # IoT 实时流由前端带 Last-Event-ID 重连；多设备/多 audience 场景按容量评估调整。
+    event-store:
+      enabled: true
+      capacity-per-audience: 100
     heartbeat-interval-seconds: 15
     timeout: 0
     # 跨实例扇出的载荷 codec：starter 4.0.0 在容器里有 ObjectMapper 时装配
@@ -346,7 +351,7 @@ ypbin:
 # ---------- 可观测（Spring Boot Actuator，2026-09-26 新增）----------
 # 为什么要有这一段：本轮新增/既有的入站指标（iot.ingest.latest.regressed / future_rejected / failed、
 # iot.ingest.propertyid.rejected / unmapped / orphan、iot.pointmapping.orphan、iot.access.egress.* …）
-# 在生产**只能靠日志观测**——`/actuator/metrics` 默认不暴露（Spring Boot 4.1.1 的
+# 在生产**只能靠日志观测**——`/actuator/metrics` 默认不暴露（Spring Boot 4.2.1 的
 # management.endpoints.web.exposure.include 默认只有 health）⇒ 出了乱序/丢点位/孤儿映射，
 # 值班只能翻日志、看不到计数趋势。
 #

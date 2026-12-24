@@ -138,7 +138,7 @@ public class IotDeviceTagServiceImpl extends BaseServiceImpl<IotDeviceTagMapper,
             for (Long deviceId : newDeviceIds) {
                 Long tenantId = deviceTenants.get(deviceId);
                 if (tenantId == null) {
-                    // 原生 insertBatch 不经注入器补 tenant_id；缺租户会写出非法行，直接拒绝。
+                    // 租户列由拦截器注入；仍拒绝租户信息缺失的设备，避免上下文异常时写错归属。
                     throw new BusinessException(GlobalErrorCode.BUSINESS_ERROR,
                         "设备缺少租户信息，拒绝批量打标签：deviceId=" + deviceId);
                 }

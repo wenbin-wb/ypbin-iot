@@ -23,9 +23,8 @@ import org.apache.ibatis.annotations.Select;
  * <p><b>为什么要有批量插入</b>：一次导入最多 1 万行，逐行 {@code insert} 就是 1 万次往返；
  * 分批 {@code INSERT ... VALUES (...),(...)} 把往返次数降到「批数」量级。</p>
  *
- * <p><b>为什么显式写 {@code tenant_id}</b>：批量插入的一批行可能跨设备但同租户，
- * 调用方（服务层，在当前租户上下文里）逐行给出 {@code tenantId}；租户拦截器见到列已存在会跳过注入。
- * 与 {@code IotEventLogMapper.insertBatch} 同构（那边由真库 IT 实证了插件不会重复注入 tenant_id）。</p>
+ * <p><b>租户列由拦截器注入</b>：批量插入的一批行属于同一租户，调用方处于对应租户上下文；
+ * SQL 不显式写 {@code tenant_id}，由 {@code StrictTenantLineInnerInterceptor} 统一补齐。</p>
  *
  * <p><b>为什么必须显式写 {@code is_deleted = 0} 与 {@code status = 1}</b>：
  * 逻辑删除与默认状态由 BaseMapper 的注入器/DB 默认值生成，<b>原生 SQL 不会被自动追加</b>；
@@ -46,10 +45,10 @@ public interface IotDeviceImportRowMapper extends BaseMapper<IotDeviceImportRow>
      * @return 受影响行数
      */
     @Insert("<script>INSERT INTO iot_device_import_row "
-        + "(id, tenant_id, batch_id, row_no, raw_line, row_result, error_code, error_message, "
+        + "(id, batch_id, row_no, raw_line, row_result, error_code, error_message, "
         + "device_id, device_code, create_time, update_time, status, is_deleted) VALUES "
         + "<foreach collection='list' item='item' separator=','>"
-        + "(#{item.id}, #{item.tenantId}, #{item.batchId}, #{item.rowNo}, #{item.rawLine}, "
+        + "(#{item.id}, #{item.batchId}, #{item.rowNo}, #{item.rawLine}, "
         + "#{item.rowResult}, #{item.errorCode}, #{item.errorMessage}, #{item.deviceId}, "
         + "#{item.deviceCode}, NOW(), NOW(), 1, 0)"
         + "</foreach></script>")

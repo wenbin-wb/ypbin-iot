@@ -46,7 +46,8 @@ import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
-import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
+import cn.ypbin.starter.tenant.handler.DefaultTenantLineHandler;
+import cn.ypbin.starter.tenant.handler.StrictTenantLineInnerInterceptor;
 import com.baomidou.mybatisplus.spring.MybatisSqlSessionFactoryBean;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -155,8 +156,8 @@ class IngestPointMappingIT {
         TenantProperties tenantProperties = new TenantProperties();
         tenantProperties.setFailOnMissingTenant(true);
         MybatisPlusInterceptor plugins = new MybatisPlusInterceptor();
-        plugins.addInnerInterceptor(new TenantLineInnerInterceptor(
-            new CompatTenantLineHandler(Optional::empty, tenantProperties)));
+        plugins.addInnerInterceptor(new StrictTenantLineInnerInterceptor(
+            new DefaultTenantLineHandler(Optional::empty, tenantProperties)));
         configuration.addInterceptor(plugins);
         configuration.addMapper(DeviceLivenessMapper.class);
         configuration.addMapper(OutageEventMapper.class);

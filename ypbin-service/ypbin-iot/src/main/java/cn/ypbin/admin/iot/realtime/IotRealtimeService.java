@@ -13,6 +13,8 @@ import cn.ypbin.starter.messaging.sse.SseEmitterManager;
 import cn.ypbin.starter.tenant.core.TenantContext;
 import cn.ypbin.starter.tenant.core.TenantProvider;
 import java.util.List;
+import java.util.Set;
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
@@ -116,7 +118,17 @@ public class IotRealtimeService {
      * @return SSE 发射器（超时由 {@code ypbin.sse.timeout} 控制，默认 0 = 不主动断连，靠心跳保活与客户端重连）
      */
     public SseEmitter subscribe() {
-        return sseEmitterManager.connectAudience(audienceOf(currentTenantId()));
+        return subscribe(null);
+    }
+
+    /**
+     * 建立一条 SSE 订阅，并按客户端上报的 {@code Last-Event-ID} 补发积压事件。
+     *
+     * @param lastEventId 客户端上报的最后事件 ID（{@code null}/空串表示首次连接、不补推）
+     * @return SSE 发射器
+     */
+    public SseEmitter subscribe(@Nullable String lastEventId) {
+        return sseEmitterManager.connectAll(Set.of(audienceOf(currentTenantId())), lastEventId);
     }
 
     /**

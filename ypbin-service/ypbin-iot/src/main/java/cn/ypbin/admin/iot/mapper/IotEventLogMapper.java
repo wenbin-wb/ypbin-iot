@@ -35,10 +35,9 @@ import org.apache.ibatis.annotations.Select;
  * {@code CLIENT_FOUND_ROWS} 下「命中已有行」也返回 1，据此做「小于提交行数 ⇒ 并发重投」的告警判据
  * 永不触发，故该判据已在服务层删除，当前调用方完全不使用返回值。</p>
  *
- * <p><b>为什么显式写 {@code tenant_id}</b>：批量插入的 {@code id} 与 {@code tenant_id} 都由调用方
- * 逐行给（{@code IdWorker} 预生成 id + 按设备解析出的租户），这样一条语句可以服务同一租户下的多台设备；
- * 租户拦截器见到列已存在会跳过注入（不重复加列）。这与 {@code MaintenanceWindowMapper.insertBatch}
- * 同构，并由真库 IT（{@code EventLogIngestIT}）实证「插件不会重复注入 tenant_id」。</p>
+ * <p><b>租户列由租户拦截器注入</b>：调用方先按设备所属租户进入 {@code TenantContext}，SQL 不显式写
+ * {@code tenant_id}，由 {@code StrictTenantLineInnerInterceptor} 为同一租户下的每一行补齐；
+ * 多行显式租户值无法被 starter 的严格校验判定，若显式写入会被 fail-closed 拒绝。</p>
  *
  * <p><b>为什么必须显式写 {@code is_deleted = 0}</b>：逻辑删除条件由 BaseMapper 注入器生成，
  * <b>原生 SQL 不会被自动追加</b>——漏写会把已删事件重新「复活」成可见行。</p>
@@ -72,10 +71,10 @@ public interface IotEventLogMapper extends BaseMapper<IotEventLog> {
      *         （Connector/J 默认带 {@code CLIENT_FOUND_ROWS}，命中已有行也返回 1）
      */
     @Insert("<script>INSERT INTO iot_event_log "
-        + "(id, tenant_id, device_id, event_code, event_name, level, params, event_ts, idempotent_key, "
+        + "(id, device_id, event_code, event_name, level, params, event_ts, idempotent_key, "
         + "create_time, update_time, status, is_deleted) VALUES "
         + "<foreach collection='list' item='item' separator=','>"
-        + "(#{item.id}, #{item.tenantId}, #{item.deviceId}, #{item.eventCode}, #{item.eventName}, "
+        + "(#{item.id}, #{item.deviceId}, #{item.eventCode}, #{item.eventName}, "
         + "#{item.level}, #{item.params}, #{item.eventTs,jdbcType=TIMESTAMP}, #{item.idempotentKey}, "
         + "NOW(), NOW(), 1, 0)"
         + "</foreach> "

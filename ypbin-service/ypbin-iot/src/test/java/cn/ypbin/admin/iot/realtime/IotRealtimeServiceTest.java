@@ -12,7 +12,9 @@ package cn.ypbin.admin.iot.realtime;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anySet;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -25,6 +27,7 @@ import cn.ypbin.starter.tenant.core.TenantContext;
 import cn.ypbin.starter.tenant.core.TenantProvider;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -127,15 +130,15 @@ class IotRealtimeServiceTest {
     void subscribeBindsAudienceByTenantContext() {
         IotRealtimeService service = service(() -> Optional.empty());
         SseEmitter emitter = new SseEmitter();
-        when(manager.connectAudience(any())).thenReturn(emitter);
+        when(manager.connectAll(anySet(), isNull())).thenReturn(emitter);
 
         TenantContext.executeWithTenant(TENANT_A, service::subscribe);
         service.subscribe(); // 无租户上下文 = 平台订阅者
 
-        verify(manager, times(1)).connectAudience(AUDIENCE_A);
-        verify(manager, times(1)).connectAudience(IotRealtimeService.AUDIENCE_PLATFORM);
-        verify(manager, never()).connectAudience(AUDIENCE_B);
-        assertThat(TenantContext.executeWithTenant(TENANT_A, service::subscribe)).isSameAs(emitter);
+        verify(manager, times(1)).connectAll(eq(Set.of(AUDIENCE_A)), isNull());
+        verify(manager, times(1)).connectAll(eq(Set.of(IotRealtimeService.AUDIENCE_PLATFORM)), isNull());
+        verify(manager, never()).connectAll(eq(Set.of(AUDIENCE_B)), any());
+        assertThat(TenantContext.executeWithTenant(TENANT_A, () -> service.subscribe())).isSameAs(emitter);
     }
 
     @Test
@@ -144,11 +147,23 @@ class IotRealtimeServiceTest {
         // 生产请求：ThreadLocal 为空，租户来自 IdentityContext ⇒ TenantProvider 返回 A
         IotRealtimeService service = service(() -> Optional.of(TENANT_A));
         SseEmitter emitter = new SseEmitter();
-        when(manager.connectAudience(any())).thenReturn(emitter);
+        when(manager.connectAll(anySet(), isNull())).thenReturn(emitter);
 
         service.subscribe();
-        verify(manager, times(1)).connectAudience(AUDIENCE_A);
-        verify(manager, never()).connectAudience(IotRealtimeService.AUDIENCE_PLATFORM);
+        verify(manager, times(1)).connectAll(eq(Set.of(AUDIENCE_A)), isNull());
+        verify(manager, never()).connectAll(eq(Set.of(IotRealtimeService.AUDIENCE_PLATFORM)), any());
+    }
+
+    @Test
+    @DisplayName("★ 断线补推：subscribe(lastEventId) 将游标原样交给 starter 的 connectAll")
+    void subscribePassesLastEventIdForReplay() {
+        IotRealtimeService service = service(() -> Optional.of(TENANT_A));
+        SseEmitter emitter = new SseEmitter();
+        when(manager.connectAll(anySet(), eq("42"))).thenReturn(emitter);
+
+        assertThat(service.subscribe("42")).isSameAs(emitter);
+
+        verify(manager).connectAll(eq(Set.of(AUDIENCE_A)), eq("42"));
     }
 
     @Test

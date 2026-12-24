@@ -54,20 +54,19 @@ public interface IotTwinPointBindingMapper extends BaseMapper<IotTwinPointBindin
      * 而这是「保存点位」这条高频路径（每次拖坐标后保存都会走）。本仓的 CRUD 铁律要求
      * 循环内禁止 DB 调用，故改为单条多值 INSERT。</p>
      *
-     * <p><b>显式写 tenant_id 与审计列</b>：{@code @Insert} 注解 SQL 不会被 MyBatis-Plus 的
-     * 自动填充与租户插件处理（原生 SQL 不走 {@code FieldFill} 与
-     * {@code TenantLineInnerInterceptor} 的 INSERT 改写路径），所以逐列写明。
-     * 与 {@code IotDeviceMapper#insertBatch} / {@code IotEventLogMapper#insertBatch} 同构。</p>
+     * <p><b>显式写审计列，租户列交给拦截器</b>：原生 SQL 不经 {@code FieldFill} 自动填充，
+     * 因此 create_time/update_time/status/is_deleted 逐列写明；{@code tenant_id} 由当前租户上下文
+     * 经 {@code StrictTenantLineInnerInterceptor} 注入，避免多行显式值无法校验。</p>
      *
      * @param list 绑定实体（调用方保证非空，且每行 tenantId 已填）
      * @return 影响行数
      */
     @Insert("<script>INSERT INTO iot_twin_point_binding "
-        + "(id, tenant_id, point_id, service_identifier, property_identifier, property_id, "
+        + "(id, point_id, service_identifier, property_identifier, property_id, "
         + "display_type, display_role, decimals, unit_override, sort, "
         + "create_time, update_time, status, is_deleted) VALUES "
         + "<foreach collection='list' item='item' separator=','>"
-        + "(#{item.id}, #{item.tenantId}, #{item.pointId}, #{item.serviceIdentifier}, "
+        + "(#{item.id}, #{item.pointId}, #{item.serviceIdentifier}, "
         + "#{item.propertyIdentifier}, #{item.propertyId}, #{item.displayType}, "
         + "#{item.displayRole}, #{item.decimals}, #{item.unitOverride}, #{item.sort}, "
         + "NOW(), NOW(), 1, 0)"

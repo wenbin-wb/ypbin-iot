@@ -11,7 +11,9 @@ package cn.ypbin.admin.iot.realtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anySet;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -21,6 +23,7 @@ import static org.mockito.Mockito.when;
 import cn.ypbin.starter.messaging.sse.SseEmitterManager;
 import cn.ypbin.starter.tenant.core.TenantContext;
 import java.util.Optional;
+import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -100,27 +103,27 @@ class IotRealtimeRoutingTest {
     @DisplayName("★ subscribe() 按当前上下文租户建 audience 连接；无租户 => platform:all")
     void subscribeUsesCurrentTenantAudience() {
         SseEmitterManager manager = mock(SseEmitterManager.class);
-        when(manager.connectAudience(any())).thenReturn(new SseEmitter());
+        when(manager.connectAll(anySet(), isNull())).thenReturn(new SseEmitter());
         IotRealtimeService service = new IotRealtimeService(() -> Optional.empty(), manager);
 
         TenantContext.runWithTenant(1L, service::subscribe);
         service.subscribe();
 
-        verify(manager).connectAudience("tenant:1");
-        verify(manager).connectAudience("platform:all");
+        verify(manager).connectAll(eq(Set.of("tenant:1")), isNull());
+        verify(manager).connectAll(eq(Set.of("platform:all")), isNull());
     }
 
     @Test
     @DisplayName("★ TenantProvider 兜底：ThreadLocal 为空时用 provider 的租户（生产 HTTP 路径）")
     void subscribeFallsBackToTenantProvider() {
         SseEmitterManager manager = mock(SseEmitterManager.class);
-        when(manager.connectAudience(any())).thenReturn(new SseEmitter());
+        when(manager.connectAll(anySet(), isNull())).thenReturn(new SseEmitter());
         IotRealtimeService service = new IotRealtimeService(() -> Optional.of(12L), manager);
 
         service.subscribe();
 
-        verify(manager).connectAudience("tenant:12");
-        verify(manager, never()).connectAudience("platform:all");
+        verify(manager).connectAll(eq(Set.of("tenant:12")), isNull());
+        verify(manager, never()).connectAll(eq(Set.of("platform:all")), any());
     }
 
     @Test

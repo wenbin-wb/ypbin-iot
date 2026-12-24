@@ -20,7 +20,8 @@ import cn.ypbin.starter.test.container.MySqlIntegrationTestSupport;
 import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.MybatisSqlSessionFactoryBuilder;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
-import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
+import cn.ypbin.starter.tenant.handler.DefaultTenantLineHandler;
+import cn.ypbin.starter.tenant.handler.StrictTenantLineInnerInterceptor;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
 import java.nio.file.Path;
@@ -198,7 +199,7 @@ class IotTenantIsolationIT {
         properties.setFailOnMissingTenant(true);
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
         interceptor.addInnerInterceptor(
-            new TenantLineInnerInterceptor(new CompatTenantLineHandler(Optional::empty, properties)));
+            new StrictTenantLineInnerInterceptor(new DefaultTenantLineHandler(Optional::empty, properties)));
         return interceptor;
     }
 

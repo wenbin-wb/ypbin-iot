@@ -243,7 +243,7 @@ docker restart ypbin-iot-ui
 
 ### 5.1 暴露了什么、为什么是这个集合
 
-> 版本口径：本仓是 **Spring Boot 4.1.1**（线上 Tomcat 11.0.24）。下面用到的 `management.*` 键
+> 版本口径：本仓是 **Spring Boot 4.2.1**（Tomcat 11）。下面用到的 `management.*` 键
 > 在 Spring Boot 3.x / 4.x 同名同义；核实来源是 4.1.1 的构件元数据
 > （`spring-boot-actuator-autoconfigure` 的 `include` 默认 `['health']`、`spring-boot-health` 的
 > `show-details` 默认 `never`）与官方文档
@@ -266,7 +266,7 @@ management:
       enabled: true
 ```
 
-- **为什么必须补这一段**：**Spring Boot 4.1.1**（本仓 `pom.xml` 的 `spring-boot.version`）的 `management.endpoints.web.exposure.include` 默认**只有 `health`**，
+- **为什么必须补这一段**：**Spring Boot 4.2.1**（本仓 `pom.xml` 的 `spring-boot.version`）的 `management.endpoints.web.exposure.include` 默认**只有 `health`**，
   所以生产此前根本打不到 `/actuator/metrics`，本轮新增的入站指标
   （`iot.ingest.latest.regressed` / `…future_rejected` / `…latest.failed` /
   `…propertyid.rejected` / `…propertyid.unmapped` / `…propertyid.orphan`、
