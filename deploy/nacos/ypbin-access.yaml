@@ -90,7 +90,7 @@ ypbin:
     # ---------- 可观测（Spring Boot Actuator，2026-09-27 新增，对齐 ypbin-iot.yaml）----------
     # 为什么要有这一段：access 已经带了大量指标（iot.access.egress.* / iot.access.lease.* /
     # iot.access.config.* / iot.access.subscribe.* / iot.access.spec.* / iot.access.connection.* /
-    # iot.access.value.normalize.failure），但 `/actuator/metrics` 默认不暴露（Spring Boot 4.1.1 的
+    # iot.access.value.normalize.failure），但 `/actuator/metrics` 默认不暴露（Spring Boot 4.2.1 的
     # management.endpoints.web.exposure.include 默认只有 health）⇒ 生产只能翻 WARN 日志、看不到计数趋势。
     # 指标清单（口径/建议关注/注册位置）见 docs/METRICS.md；R8-2 的 tick/对账耗时看
     # iot.access.lease.tick.duration 与 iot.access.config.reconcile.duration 的 max。

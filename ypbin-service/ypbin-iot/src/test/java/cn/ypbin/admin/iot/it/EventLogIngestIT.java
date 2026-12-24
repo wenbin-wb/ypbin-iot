@@ -34,7 +34,8 @@ import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
-import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
+import cn.ypbin.starter.tenant.handler.DefaultTenantLineHandler;
+import cn.ypbin.starter.tenant.handler.StrictTenantLineInnerInterceptor;
 import com.baomidou.mybatisplus.spring.MybatisSqlSessionFactoryBean;
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
@@ -124,8 +125,8 @@ class EventLogIngestIT {
         TenantProperties tenantProperties = new TenantProperties();
         tenantProperties.setFailOnMissingTenant(true);
         MybatisPlusInterceptor plugins = new MybatisPlusInterceptor();
-        plugins.addInnerInterceptor(new TenantLineInnerInterceptor(
-            new CompatTenantLineHandler(Optional::empty, tenantProperties)));
+        plugins.addInnerInterceptor(new StrictTenantLineInnerInterceptor(
+            new DefaultTenantLineHandler(Optional::empty, tenantProperties)));
         // 分页拦截器：没有它 selectPage 不会算 total、也不会 LIMIT（本 IT 一开始就踩到：
         // 分母为 0 ⇒ 「时间范围/级别过滤」用例拿到 total=0 而误判成过滤失效）
         plugins.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
