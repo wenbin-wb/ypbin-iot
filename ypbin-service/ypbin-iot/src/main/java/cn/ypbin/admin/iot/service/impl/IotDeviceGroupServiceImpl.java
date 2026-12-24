@@ -233,8 +233,7 @@ public class IotDeviceGroupServiceImpl extends BaseServiceImpl<IotDeviceGroupMap
     public BatchMemberAddResp addMembers(Long groupId, List<Long> deviceIds) {
         IotDeviceGroup group = requireGroup(groupId);
         List<Long> idList = requireDeviceIds(deviceIds);
-        // 批量 insertBatch 走原生 SQL，不经注入器补 tenant_id；用分组行自身的租户（与查询同源）显式赋值，
-        // 缺租户直接拒绝，绝不写出 tenant_id 为空的成员行（DB 列 NOT NULL，静默半写更糟）。
+        // tenant_id 由租户拦截器按当前上下文注入；仍校验分组租户非空，拒绝在上下文异常时静默半写。
         Long tenantId = group.getTenantId();
         if (tenantId == null) {
             throw new BusinessException(GlobalErrorCode.BUSINESS_ERROR, "分组缺少租户信息，拒绝批量加入设备");

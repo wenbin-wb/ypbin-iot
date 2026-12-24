@@ -10,8 +10,6 @@ spring:
       # Nacos 服务端开启鉴权后客户端必须带账号（deploy/docker-compose.yml 注入）
       username: ${NACOS_USERNAME:}
       password: ${NACOS_PASSWORD:}
-    compatibility-verifier:
-      enabled: false
     gateway:
       server:
         webflux:

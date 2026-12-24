@@ -35,7 +35,8 @@ import cn.ypbin.starter.test.container.MySqlIntegrationTestSupport;
 import com.baomidou.mybatisplus.core.MybatisConfiguration;
 import com.baomidou.mybatisplus.core.metadata.TableInfoHelper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.baomidou.mybatisplus.extension.plugins.inner.TenantLineInnerInterceptor;
+import cn.ypbin.starter.tenant.handler.DefaultTenantLineHandler;
+import cn.ypbin.starter.tenant.handler.StrictTenantLineInnerInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.spring.MybatisSqlSessionFactoryBean;
 import com.zaxxer.hikari.HikariConfig;
@@ -123,8 +124,8 @@ class LeaseDbClockIT {
         tenantProperties.setFailOnMissingTenant(true);
         tenantProperties.setIgnoreTables(List.of("tenant_node_assignment", "access_node", "tenant_ledger"));
         MybatisPlusInterceptor plugins = new MybatisPlusInterceptor();
-        plugins.addInnerInterceptor(new TenantLineInnerInterceptor(
-            new CompatTenantLineHandler(java.util.Optional::empty, tenantProperties)));
+        plugins.addInnerInterceptor(new StrictTenantLineInnerInterceptor(
+            new DefaultTenantLineHandler(java.util.Optional::empty, tenantProperties)));
         configuration.addInterceptor(plugins);
         configuration.addMapper(MaintenanceWindowMapper.class);
         configuration.addMapper(AccessNodeMapper.class);

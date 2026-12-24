@@ -14,6 +14,7 @@ import cn.ypbin.admin.iot.realtime.IotRealtimeService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -42,6 +43,9 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 @RequiredArgsConstructor
 public class IotRealtimeController {
 
+    /** 浏览器/客户端断线重连时上报的最后事件 ID 请求头（SSE 规范）。 */
+    private static final String LAST_EVENT_ID_HEADER = "Last-Event-ID";
+
     private final IotRealtimeService realtimeService;
 
     /**
@@ -51,7 +55,8 @@ public class IotRealtimeController {
      */
     @GetMapping(value = "/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     @SaCheckLogin
-    public SseEmitter stream() {
-        return realtimeService.subscribe();
+    public SseEmitter stream(
+        @RequestHeader(value = LAST_EVENT_ID_HEADER, required = false) String lastEventId) {
+        return realtimeService.subscribe(lastEventId);
     }
 }
