@@ -17,6 +17,11 @@
   不一致则 fail-closed」语义。
 - IoT 集成测试改为直接装配 `StrictTenantLineInnerInterceptor(new DefaultTenantLineHandler(...))`，
   与生产形态一致；不得再恢复旧兼容层。
+- 同批清理：`IotEventLogMapper`、`IotDeviceMapper`、`IotDeviceTagMapper`、`IotDeviceGroupMemberMapper`、
+  `IotTwinPointBindingMapper`、`IotAlertRulePointMapper`、`IotAlertInstanceMapper`、
+  `IotAlertNotificationMapper`、`IotDeviceImportRowMapper`、`IotMqttIngestReceiptMapper` 的批量 INSERT
+  去掉显式 `tenant_id`，统一由当前租户上下文的租户拦截器注入（多行显式值在严格拦截器下会 fail-closed）。
+  处于 `executeIgnore` 的批量写（如维护窗口、影子、平台告警）保留显式租户值。
 - 部署后验收：显式携带当前租户 `tenant_id` 的 INSERT 正常；跨租户显式写入被拒绝；UPDATE 改租户列被拒绝。
 
 ## 3) SSE 断线补推（4.6.0 新能力，已对接）
