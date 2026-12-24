@@ -35,7 +35,8 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
  * 比较三件事：</p>
  * <ol>
  *   <li>连接超时相同（都是 {@code 0L} = 不设总超时）；</li>
- *   <li>发出的 SSE 帧片段<strong>逐字节相同</strong>：{@code event:error\ndata:<文案>\n\n}；</li>
+ *   <li>发出的 SSE 帧片段<strong>逐字节相同</strong>：Spring Framework 7.1 起为
+ *       {@code event:error\ndata: <文案>\n\n}（冒号后一个空格）；</li>
  *   <li>两者都立即 {@code complete()}（前端不会拿到空流）。</li>
  * </ol>
  *
@@ -66,7 +67,7 @@ class SseStreamBridgeEquivalenceTest {
         assertThat(starterFragments)
             .as("前端按 event:error 判定错误帧；帧文本必须与删除前的实现逐字节相同")
             .isEqualTo(legacyFragments)
-            .containsExactly("event:error\ndata:", message, "\n\n");
+            .containsExactly("event:error\ndata: ", message, "\n\n");
     }
 
     @Test
@@ -88,7 +89,7 @@ class SseStreamBridgeEquivalenceTest {
 
         assertThat(fragments)
             .as("errorEmitter 不做前缀拼接；DEFAULT_ERROR_PREFIX 仅 failStream 使用")
-            .containsExactly("event:error\ndata:", "对话出错：不应再加前缀", "\n\n");
+            .containsExactly("event:error\ndata: ", "对话出错：不应再加前缀", "\n\n");
         assertThat(SseStreamOptions.defaults().errorPrefix()).isEqualTo("对话出错：");
     }
 
