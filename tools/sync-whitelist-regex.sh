@@ -227,6 +227,8 @@ ALLOWED+='ypbin-service/ypbin-system/src/main/java/cn/ypbin/admin/system/service
 ALLOWED+='ypbin-service/ypbin-system/src/main/java/cn/ypbin/admin/system/controller/SysNoticeController\.java|'
 ALLOWED+='ypbin-service/ypbin-system/src/main/java/cn/ypbin/admin/system/service/SysClientService\.java|'
 ALLOWED+='ypbin-service/ypbin-system/src/main/java/cn/ypbin/admin/system/service/impl/SysClientServiceImpl\.java|'
+ALLOWED+='ypbin-service-api/ypbin-system-api/pom\.xml|'
+ALLOWED+='ypbin-service/ypbin-system/src/test/java/cn/ypbin/admin/system/provider/LogAsyncWiringTest\.java|'
 ALLOWED+=')$'
 
 # 正常模式：打印正则（供 workflow 的 ALLOWED="$(bash tools/sync-whitelist-regex.sh)" 消费）。
