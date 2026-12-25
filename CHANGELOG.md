@@ -13,6 +13,11 @@
 
 ## [未发布]
 
+### 变更（2026-12-25）· 1.2.0 开发版本与发布流程收口
+
+- Maven revision 升至 `1.2.0-SNAPSHOT`（与 admin 的 v1.1.0 之后下一开发版本对齐）；暂不打正式 tag。
+- Release 工作流与 admin 对齐：按 `pom.xml` 声明的 `ypbin-starter.version` 检出 starter Release tag，不再从 master（4.7.0-SNAPSHOT）构建。
+
 ### 变更（2026-12-24）· starter 4.6.0 特性对接与清理
 
 - 实时 SSE（`/iot/realtime/stream`）接收 `Last-Event-ID` 并交给 starter `connectAll(..., lastEventId)`，
